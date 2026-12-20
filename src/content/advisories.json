@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ghsa-55mc-jpww-xm3p",
+    "product": "authentik",
+    "title": "Unauthenticated Access via Path Normalization Differential in Nginx Forward-Auth Mode",
+    "disclosed": "2026-11-25",
+    "cves": [],
+    "ghsa": "GHSA-55mc-jpww-xm3p",
+    "summary": "In nginx forward-auth mode, the gateway and the outpost resolve request paths differently, so a crafted request can reach protected resources without authentication.",
+    "credit": { "role": "Reporter", "unnamed": 16 },
+    "advisory": {
+      "publisher": "authentik",
+      "href": "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p"
+    }
+  },
+  {
+    "id": "sba-adv-20260126-01",
+    "product": "DFIR-IRIS",
+    "title": "Stored XSS",
+    "disclosed": "2026-07-30",
+    "sbaId": "SBA-ADV-20260126-01",
+    "cves": ["CVE-2026-16969", "CVE-2026-18360", "CVE-2026-18361"],
+    "summary": "Stored cross-site scripting in the assets (CVE-2026-16969), custom attributes (CVE-2026-18360), and datastore upload (CVE-2026-18361) functions.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260126-01_DFIR-IRIS_Stored_XSS"
+    }
+  },
+  {
+    "id": "sba-adv-20260128-02",
+    "product": "DFIR-IRIS",
+    "title": "Missing Brute Force Protection",
+    "disclosed": "2026-07-30",
+    "sbaId": "SBA-ADV-20260128-02",
+    "cves": ["CVE-2026-16971", "CVE-2026-18362"],
+    "summary": "Neither the MFA validation (CVE-2026-16971) nor the user authentication (CVE-2026-18362) is protected against brute-force attacks.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260128-02_DFIR-IRIS_Missing_Brute_Force_Protection"
+    }
+  },
+  {
+    "id": "sba-adv-20260128-04",
+    "product": "DFIR-IRIS",
+    "title": "Insufficient Logout Implementation",
+    "disclosed": "2026-07-30",
+    "sbaId": "SBA-ADV-20260128-04",
+    "cves": ["CVE-2026-16970"],
+    "summary": "Logging out only destroys the session on the client side, so a known session cookie stays valid.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260128-04_DFIR-IRIS_Insufficient_Logout"
+    }
+  },
+  {
+    "id": "sba-adv-20260126-02",
+    "product": "DFIR-IRIS",
+    "title": "Open Redirect",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260126-02",
+    "cves": ["CVE-2026-42329"],
+    "ghsa": "GHSA-vjc3-7jwv-j9qf",
+    "summary": "An attacker can misuse the application to redirect users to a website under their control.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260126-02_DFIR-IRIS_Open_Redirect"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-vjc3-7jwv-j9qf"
+  },
+  {
+    "id": "sba-adv-20260126-03",
+    "product": "DFIR-IRIS",
+    "title": "Insecure File Upload",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260126-03",
+    "cves": ["CVE-2026-42538"],
+    "ghsa": "GHSA-m624-7744-2mhf",
+    "summary": "The file type of uploads is not fully validated, so uploaded HTML files can run JavaScript in the browsers of other users.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260126-03_DFIR-IRIS_Insecure_File_Upload"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-m624-7744-2mhf"
+  },
+  {
+    "id": "sba-adv-20260126-04",
+    "product": "DFIR-IRIS",
+    "title": "Excessive Data Exposure",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260126-04",
+    "cves": ["CVE-2026-42539"],
+    "ghsa": "GHSA-g588-5gmf-p5cx",
+    "summary": "API responses contain more fields than the application needs, including sensitive ones.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260126-04_DFIR-IRIS_Excessive_Data_Exposure"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-g588-5gmf-p5cx"
+  },
+  {
+    "id": "sba-adv-20260128-01",
+    "product": "DFIR-IRIS",
+    "title": "Mass Assignment",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260128-01",
+    "cves": ["CVE-2026-42540"],
+    "ghsa": "GHSA-w78h-mx7h-qm3h",
+    "summary": "Manipulated API requests can change values that the user interface does not expose and users are not supposed to change.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260128-01_DFIR-IRIS_Mass_Assignment"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-w78h-mx7h-qm3h"
+  },
+  {
+    "id": "sba-adv-20260128-03",
+    "product": "DFIR-IRIS",
+    "title": "Cross-Site Request Forgery (CSRF)",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260128-03",
+    "cves": ["CVE-2026-42543"],
+    "ghsa": "GHSA-m73w-v4r5-vw9m",
+    "summary": "The application accepts parameters via both GET and POST, which renders its protection against cross-site request forgery ineffective.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260128-03_DFIR-IRIS_CSRF"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-m73w-v4r5-vw9m"
+  },
+  {
+    "id": "sba-adv-20260128-05",
+    "product": "DFIR-IRIS",
+    "title": "Alerts Can be Falsely Attributed to Customers",
+    "disclosed": "2026-05-19",
+    "sbaId": "SBA-ADV-20260128-05",
+    "cves": ["CVE-2026-42547"],
+    "ghsa": "GHSA-8hwq-v6vm-9grr",
+    "summary": "Users can create alerts for customers that are not assigned to them and thereby attribute fake alerts to those customers.",
+    "credit": { "role": "Finder", "with": ["Mathias Tausig"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20260128-05_DFIR-IRIS_Incorrect_Alert_Authorization"
+    },
+    "vendorAdvisory": "https://github.com/dfir-iris/iris-web/security/advisories/GHSA-8hwq-v6vm-9grr"
+  },
+  {
+    "id": "sba-adv-20251205-01",
+    "product": "LibreChat",
+    "title": "RAG API Authentication Bypass",
+    "disclosed": "2026-03-18",
+    "sbaId": "SBA-ADV-20251205-01",
+    "cves": ["CVE-2025-41258"],
+    "summary": "LibreChat and its RAG API share the same JWT secret, so any logged-in user can authenticate directly against the RAG API and access all of its endpoints.",
+    "credit": { "role": "Finder", "with": ["Lisa Gnedt"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2025/SBA-ADV-20251205-01_LibreChat_RAG_API_Authentication_Bypass"
+    }
+  },
+  {
+    "id": "sba-adv-20251203-02",
+    "product": "LibreChat",
+    "title": "Insufficient Access Control on Agent Permission Queries",
+    "disclosed": "2026-01-07",
+    "sbaId": "SBA-ADV-20251203-02",
+    "cves": ["CVE-2025-69221"],
+    "ghsa": "GHSA-5ccx-4r3h-9qc7",
+    "summary": "Anyone who knows the ID of a private agent can read its permissions, including those assigned to other users.",
+    "credit": { "role": "Finder", "with": ["Lisa Gnedt"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2025/SBA-ADV-20251203-02_LibreChat_Insufficient_Access_Control_on_Agent_Permission_Queries"
+    },
+    "vendorAdvisory": "https://github.com/danny-avila/LibreChat/security/advisories/GHSA-5ccx-4r3h-9qc7"
+  },
+  {
+    "id": "sba-adv-20251204-01",
+    "product": "LibreChat",
+    "title": "Insufficient Access Control on Agent Files",
+    "disclosed": "2026-01-07",
+    "sbaId": "SBA-ADV-20251204-01",
+    "cves": ["CVE-2025-69220"],
+    "ghsa": "GHSA-xcmf-rpmh-hg59",
+    "summary": "Users can upload files to the file context or file search of agents they have no permissions for.",
+    "credit": { "role": "Finder", "with": ["Lisa Gnedt"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2025/SBA-ADV-20251204-01_LibreChat_Insufficient_Access_Control_on_Agent_Files"
+    },
+    "vendorAdvisory": "https://github.com/danny-avila/LibreChat/security/advisories/GHSA-xcmf-rpmh-hg59"
+  },
+  {
+    "id": "sba-adv-20251205-02",
+    "product": "LibreChat",
+    "title": "Server-Side Request Forgery",
+    "disclosed": "2026-01-07",
+    "sbaId": "SBA-ADV-20251205-02",
+    "cves": ["CVE-2025-69222"],
+    "ghsa": "GHSA-rgjq-4q58-m3q8",
+    "summary": "By default, agent actions can reach arbitrary HTTP services, including the internal RAG API.",
+    "credit": { "role": "Finder", "with": ["Lisa Gnedt"] },
+    "advisory": {
+      "publisher": "SBA Research",
+      "href": "https://github.com/sbaresearch/advisories/tree/public/2025/SBA-ADV-20251205-02_LibreChat_Server-Side_Request_Forgery"
+    },
+    "vendorAdvisory": "https://github.com/danny-avila/LibreChat/security/advisories/GHSA-rgjq-4q58-m3q8"
+  }
+]
