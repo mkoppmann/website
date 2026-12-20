@@ -7,7 +7,7 @@ import SpeakerImage from "../assets/devsec2025_speaker.jpg";
 
 const title = "Home of Michael Koppmann";
 const description =
-  "Michael Koppmann is a security consultant, writer, and speaker working on systems and patterns for secure, resilient, and sustainable software.";
+  "Michael Koppmann is a security consultant, software engineer, writer, and speaker working on systems and patterns for secure, resilient, and sustainable software.";
 
 const selectedTalk = (await getCollection("talks")).find(
   (talk) =>
@@ -65,7 +65,7 @@ const profilePageJsonLd = {
   mainEntity: {
     "@type": "Person",
     name: "Michael Koppmann",
-    jobTitle: "Information Security Consultant",
+    jobTitle: "Senior Information Security Consultant",
     worksFor: {
       "@type": "Organization",
       name: "SBA Research",
@@ -94,7 +94,9 @@ const profilePageJsonLd = {
 
   <Fragment slot="pageHeader">
     <h1>Michael Koppmann</h1>
-    <p class="subtitle">Security consultant, writer, and speaker</p>
+    <p class="subtitle">
+      Security consultant, software engineer, writer, and speaker
+    </p>
     <div class="home-intro">
       <button
         class="intro-sprout-button"
@@ -159,9 +161,12 @@ const profilePageJsonLd = {
     <section id="about-me">
       <h2>About me</h2>
       <p>
-        I’m Michael Koppmann, an information security consultant at{" "}
-        <a href="https://www.sba-research.org">SBA Research</a>. I hold a
-        master’s degree in “Software Engineering and Internet Computing” from{" "}
+        I’m Michael Koppmann, a senior information security consultant at{" "}
+        <a href="https://www.sba-research.org">SBA Research</a>. Besides
+        assessing the security of applications, I lead the development of
+        several of our in-house software tools and give trainings and lectures
+        on secure application development. I hold a master’s degree in “Software
+        Engineering and Internet Computing” from{" "}
         <a href="https://www.tuwien.at/">TU Wien</a>.
       </p>
       <Figure
@@ -170,8 +175,9 @@ const profilePageJsonLd = {
         caption="Speaking at heise devSec() 2025 · © dpunkt.verlag"
       />
       <p>
-        I’m interested in functional programming, privacy-enhancing
-        technologies, and open source. Beyond code, I care deeply about
+        I’m interested in language-based security and object capabilities. I
+        enjoy functional programming, privacy-enhancing technologies, and open
+        source, as well as Nix and NixOS. Beyond code, I care deeply about
         environmental protection, health and fitness, human rights, and
         continuous self-improvement.
       </p>
