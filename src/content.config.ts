@@ -63,4 +63,58 @@ const publications = defineCollection({
   schema: entrySchema,
 });
 
-export const collections = { blog, talks, publications };
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const advisories = defineCollection({
+  loader: file("./src/content/advisories.json"),
+  schema: z
+    .object({
+      id: z.string(),
+      product: z.string().trim().min(1),
+      title: z.string().trim().min(1),
+      // The public disclosure, which can be months after the identifiers’ dates.
+      disclosed: isoDate,
+      sbaId: z
+        .string()
+        .regex(/^SBA-ADV-\d{8}-\d{2}$/)
+        .optional(),
+      // Only the advisory’s assigned CVEs, not related ones it mentions.
+      cves: z.array(z.string().regex(/^CVE-\d{4}-\d{4,}$/)),
+      ghsa: z
+        .string()
+        .regex(/^GHSA(-[23456789cfghjmpqrvwx]{4}){3}$/)
+        .optional(),
+      summary: z.string().trim().min(1),
+      credit: z.object({
+        role: z.enum(["Finder", "Reporter"]),
+        // Others credited in the original advisory, in its order.
+        with: z.array(z.string().trim().min(1)).optional(),
+        // How many more people the advisory credits without naming them here.
+        unnamed: z.number().int().positive().optional(),
+      }),
+      advisory: z.object({
+        publisher: z.string().trim().min(1),
+        href: z.url(),
+      }),
+      vendorAdvisory: z.url().optional(),
+    })
+    .superRefine((data, context) => {
+      if (!data.sbaId && !data.ghsa && data.cves.length === 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["cves"],
+          message: "An advisory needs an SBA, GHSA, or CVE identifier.",
+        });
+      }
+      const ghsaHref = data.vendorAdvisory ?? data.advisory.href;
+      if (data.ghsa && !ghsaHref.endsWith(`/${data.ghsa}`)) {
+        context.addIssue({
+          code: "custom",
+          path: ["ghsa"],
+          message: "The GHSA needs a link to its advisory.",
+        });
+      }
+    }),
+});
+
+export const collections = { blog, talks, publications, advisories };
