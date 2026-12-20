@@ -9,7 +9,7 @@ const siteName = "@mkoppmann’s mneme";
   </a>
   <div class="nav-menu">
     <div class="nav-links">
-      <a href="/" class:list={[{ active: currentPath === "/" }]}>
+      <a href="/" class:list={["nav-home", { active: currentPath === "/" }]}>
         Home
       </a>
       <a
@@ -26,6 +26,12 @@ const siteName = "@mkoppmann’s mneme";
       </a>
       <a href="/talks/" class:list={[{ active: currentPath === "/talks/" }]}>
         Talks
+      </a>
+      <a
+        href="/advisories/"
+        class:list={[{ active: currentPath === "/advisories/" }]}
+      >
+        Advisories
       </a>
       <a
         href="/contact/"
@@ -377,7 +383,7 @@ const siteName = "@mkoppmann’s mneme";
       display: block;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 512px) {
       nav {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -410,6 +416,11 @@ const siteName = "@mkoppmann’s mneme";
 
       .nav-actions {
         grid-area: actions;
+      }
+
+      /* The site name already leads home, and the links have to fit one row. */
+      .nav-links .nav-home {
+        display: none;
       }
 
       .nav-links a,
