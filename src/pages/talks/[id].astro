@@ -82,9 +82,8 @@ const eventJsonLd = {
       overviewLabel="All talks"
     >
       <Fragment slot="summary">
-        {type} presented at <strong>{venue}</strong> on <time datetime={date}
-          >{formattedDate}</time
-        >.
+        {type} presented at <strong>{venue}</strong> on{" "}
+        <time datetime={date}>{formattedDate}</time>.
       </Fragment>
     </EntryDetail>
   </main>

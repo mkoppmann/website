@@ -120,11 +120,13 @@ const profilePageJsonLd = {
             <path
               class="sprout-closed-eyes"
               fill="var(--color-intro-bg)"
-              d="M10 5h2v1h-2zM13 5h2v1h-2z"></path>
+              d="M10 5h2v1h-2zM13 5h2v1h-2z"
+            ></path>
             <path
               class="sprout-open-eyes"
               fill="var(--color-intro-bg)"
-              d="M10 4h1v1h-1zM13 4h1v1h-1z"></path>
+              d="M10 4h1v1h-1zM13 4h1v1h-1z"
+            ></path>
             <path fill="var(--color-intro-bg)" d="M11 6h2v1h-2z"></path>
           </g>
           <path
@@ -138,7 +140,8 @@ const profilePageJsonLd = {
             ></path>
             <path
               fill="var(--color-intro-bg)"
-              d="M10 3h1v1h-1zM13 3h1v1h-1zM11 4h2v1h-2z"></path>
+              d="M10 3h1v1h-1zM13 3h1v1h-1zM11 4h2v1h-2z"
+            ></path>
           </g>
         </svg>
       </button>
@@ -156,10 +159,10 @@ const profilePageJsonLd = {
     <section id="about-me">
       <h2>About me</h2>
       <p>
-        I’m Michael Koppmann, an information security consultant at <a
-          href="https://www.sba-research.org">SBA Research</a
-        >. I hold a master’s degree in “Software Engineering and Internet
-        Computing” from <a href="https://www.tuwien.at/">TU Wien</a>.
+        I’m Michael Koppmann, an information security consultant at{" "}
+        <a href="https://www.sba-research.org">SBA Research</a>. I hold a
+        master’s degree in “Software Engineering and Internet Computing” from{" "}
+        <a href="https://www.tuwien.at/">TU Wien</a>.
       </p>
       <Figure
         src={SpeakerImage}
@@ -177,28 +180,30 @@ const profilePageJsonLd = {
       <h2>Selected work</h2>
       <p>A few things I have written or spoken about:</p>
       <ol class="selected-list">
-        {
-          selectedWork.map((item) => (
-            <li>
-              <p class="selected-meta">
-                {item.label} · {item.language}
-              </p>
-              <h3>
-                <a href={item.href}>{item.title}</a>
-              </h3>
-              <p>{item.description}</p>
-            </li>
-          ))
-        }
+        {selectedWork.map((item) => (
+          <li>
+            <p class="selected-meta">
+              {item.label} · {item.language}
+            </p>
+            <h3>
+              <a href={item.href}>{item.title}</a>
+            </h3>
+            <p>{item.description}</p>
+          </li>
+        ))}
       </ol>
       <div class="more-work">
         <h3>More work</h3>
         <div class="archive-links">
-          <a class="section-nav-link" href="/blog/">All blog posts →</a>
-          <a class="section-nav-link" href="/publications/"
-            >All publications →</a
-          >
-          <a class="section-nav-link" href="/talks/">All talks →</a>
+          <a class="section-nav-link" href="/blog/">
+            All blog posts →
+          </a>
+          <a class="section-nav-link" href="/publications/">
+            All publications →
+          </a>
+          <a class="section-nav-link" href="/talks/">
+            All talks →
+          </a>
         </div>
       </div>
     </section>
@@ -210,25 +215,23 @@ const profilePageJsonLd = {
         <h2 id="certifications-heading">Certifications</h2>
         <ul>
           <li>
-            Offensive Security Certified Professional (<a
-              href="https://www.offensive-security.com/pwk-oscp/">OSCP</a
-            >)
+            Offensive Security Certified Professional (
+            <a href="https://www.offensive-security.com/pwk-oscp/">OSCP</a>)
           </li>
           <li>
-            Certified Information Systems Security Professional (<a
-              href="https://www.isc2.org/Certifications/CISSP">CISSP</a
-            >)
+            Certified Information Systems Security Professional (
+            <a href="https://www.isc2.org/Certifications/CISSP">CISSP</a>)
           </li>
           <li>
-            Certified Secure Software Lifecycle Professional (<a
-              href="https://www.isc2.org/Certifications/CSSLP">CSSLP</a
-            >)
+            Certified Secure Software Lifecycle Professional (
+            <a href="https://www.isc2.org/Certifications/CSSLP">CSSLP</a>)
           </li>
           <li>
-            GIAC Web Application Penetration Tester (<a
-              href="https://www.giac.org/certifications/web-application-penetration-tester-gwapt/"
-              >GWAPT</a
-            >)
+            GIAC Web Application Penetration Tester (
+            <a href="https://www.giac.org/certifications/web-application-penetration-tester-gwapt/">
+              GWAPT
+            </a>
+            )
           </li>
         </ul>
       </div>
@@ -236,9 +239,8 @@ const profilePageJsonLd = {
         <h2 id="affiliations-heading">Affiliations</h2>
         <ul>
           <li>
-            Chapter leader of <a href="https://owasp.org/chapters/vienna"
-              >OWASP Vienna</a
-            >
+            Chapter leader of{" "}
+            <a href="https://owasp.org/chapters/vienna">OWASP Vienna</a>
           </li>
           <li>
             Member of <a href="https://owasp.org">OWASP</a>
@@ -257,42 +259,50 @@ const profilePageJsonLd = {
       <p>You can verify my identity with these services:</p>
       <ul class="verification-sites">
         <li>
-          <a rel="me" href="https://github.com/mkoppmann">GitHub</a>
+          <a rel="me" href="https://github.com/mkoppmann">
+            GitHub
+          </a>
         </li>
         <li>
-          <a rel="me" href="https://www.sba-research.org/team/michael-koppmann/"
-            >SBA Research</a
+          <a
+            rel="me"
+            href="https://www.sba-research.org/team/michael-koppmann/"
           >
+            SBA Research
+          </a>
         </li>
         <li>
-          <a rel="me" href="https://orcid.org/0000-0001-5699-8226">ORCID ID</a>
+          <a rel="me" href="https://orcid.org/0000-0001-5699-8226">
+            ORCID ID
+          </a>
         </li>
         <li>
           <a
             rel="me"
             href="https://communicating.cypherpunk.observer/shibayashi"
-            >Fediverse</a
           >
+            Fediverse
+          </a>
         </li>
       </ul>
       <dl class="verification-details">
         <div>
-          <dt><abbr title="Pretty Good Privacy">PGP</abbr> fingerprint</dt>
+          <dt>
+            <abbr title="Pretty Good Privacy">PGP</abbr> fingerprint
+          </dt>
           <dd>
-            <code
-              ><span>E9B3 3326 8618 0E5E 498C</span>{" "}<span
-                >6C97 63CA B0C7 75EB 9C80</span
-              ></code
-            >
+            <code>
+              <span>E9B3 3326 8618 0E5E 498C</span>{" "}
+              <span>6C97 63CA B0C7 75EB 9C80</span>
+            </code>
           </dd>
         </div>
         <div>
           <dt>Signal safety numbers</dt>
           <dd>
-            <code
-              ><span>88630 72114 80083</span>{" "}<span>44420 49604 09486</span
-              ></code
-            >
+            <code>
+              <span>88630 72114 80083</span> <span>44420 49604 09486</span>
+            </code>
           </dd>
         </div>
       </dl>
