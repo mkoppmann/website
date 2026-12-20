@@ -9,6 +9,8 @@ interface Props {
   sizes?: string;
   maxWidth?: number | `${number}px`;
   borderless?: boolean;
+  // For an image above the fold: loads it eagerly and with high priority.
+  priority?: boolean;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
   sizes = "(min-width: 58rem) 38rem, (min-width: 40rem) calc(100vw - 6rem), calc(100vw - 2rem)",
   maxWidth,
   borderless = false,
+  priority = false,
 } = Astro.props;
 
 const maxWidthPx =
@@ -46,6 +49,7 @@ const computedWidths = isVector
       src={src}
       alt={alt}
       width={targetMaxWidth}
+      priority={priority}
       class={borderless ? "" : "border-overlay"}
     />
   ) : (
@@ -56,6 +60,7 @@ const computedWidths = isVector
       sizes={sizes}
       widths={computedWidths}
       width={targetMaxWidth}
+      priority={priority}
       class={borderless ? "" : "border-overlay"}
     />
   )}
