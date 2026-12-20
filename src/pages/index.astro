@@ -14,7 +14,13 @@ const selectedTalk = (await getCollection("talks")).find(
     talk.id ===
     "2026-06-25-illegal-states-are-my-favorite-security-vulnerabilities",
 );
-const selectedPublication = (await getCollection("publications")).find(
+const publications = await getCollection("publications");
+const selectedPaper = publications.find(
+  (publication) =>
+    publication.id ===
+    "2022-11-16-utilizing-object-capabilities-to-improve-web-application-security",
+);
+const selectedPublication = publications.find(
   (publication) =>
     publication.id === "2025-08-22-mit-java-funktional-programmieren",
 );
@@ -22,7 +28,7 @@ const selectedPost = (await getCollection("blog")).find(
   (post) => post.id === "the-era-of-green-software",
 );
 
-if (!selectedTalk || !selectedPublication || !selectedPost) {
+if (!selectedTalk || !selectedPaper || !selectedPublication || !selectedPost) {
   throw new Error(
     "A selected work entry is missing from the content collections.",
   );
@@ -36,6 +42,14 @@ const selectedWork = [
     description:
       "In this talk, I look at how types can help prevent security mistakes.",
     href: `/talks/${selectedTalk.id}/`,
+  },
+  {
+    label: `Paper · ${selectedPaper.data.venue}`,
+    language: selectedPaper.data.language,
+    title: selectedPaper.data.title,
+    description:
+      "A peer-reviewed paper on how object capabilities can make web applications more secure.",
+    href: `/publications/${selectedPaper.id}/`,
   },
   {
     label: `Article · ${selectedPublication.data.venue}`,
