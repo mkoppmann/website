@@ -52,7 +52,8 @@ const creativeWorkJsonLd = {
   url: canonicalURL,
   datePublished: date,
   publisher: { "@type": "Organization", name: venue },
-  author: {
+  // In an interview, I am the subject; the publisher asks the questions.
+  [type === "Interview" ? "about" : "author"]: {
     "@type": "Person",
     name: "Michael Koppmann",
     url: Astro.site?.href,

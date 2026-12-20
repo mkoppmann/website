@@ -22,7 +22,8 @@ interface Props {
 const { page } = Astro.props;
 
 const title = "Talks";
-const description = "Talks and tutorials by Michael Koppmann.";
+const description =
+  "Talks, tutorials, panels, and podcasts with Michael Koppmann.";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 const collectionPageJsonLd = {
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@ const items = page.data.map((talk) => ({
 
   <h1 slot="pageHeader">Talks</h1>
   <p class="subtitle" slot="pageHeader">
-    Public talks, tutorials, and recorded sessions.
+    Public talks, tutorials, panels, podcasts, and recorded sessions.
   </p>
 
   <main id="main-content">

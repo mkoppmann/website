@@ -1,5 +1,20 @@
 [
   {
+    "title": "Engineering Secure and Sustainable Software—Meet Michael Koppmann of SBA Research",
+    "description": "An interview for the Green Software Foundation’s member profiles about bringing security and resilience expertise to green software development.",
+    "type": "Interview",
+    "venue": "Green Software Foundation",
+    "date": "2026-09-03",
+    "language": "English",
+    "links": [
+      {
+        "label": "Publisher page",
+        "href": "https://greensoftware.foundation/articles/engineering-secure-and-sustainable-softwaremeet-michael-koppmann-of-sba-research/"
+      }
+    ],
+    "id": "2026-09-03-engineering-secure-and-sustainable-software-meet-michael-koppmann-of"
+  },
+  {
     "title": "Sind wir irgendwann falsch abgebogen?",
     "type": "Article",
     "venue": "OCG Journal 02/26 Nachhaltigkeit und Informatik",
