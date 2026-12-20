@@ -83,9 +83,8 @@ const creativeWorkJsonLd = {
       overviewLabel="All publications"
     >
       <Fragment slot="summary">
-        {type} published in <strong>{venue}</strong> on <time datetime={date}
-          >{formattedDate}</time
-        >.
+        {type} published in <strong>{venue}</strong> on{" "}
+        <time datetime={date}>{formattedDate}</time>.
       </Fragment>
     </EntryDetail>
   </main>

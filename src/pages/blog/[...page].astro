@@ -52,33 +52,29 @@ function formatDate(date: Date): string {
   <main id="main-content">
     <section>
       <h2>All posts</h2>
-      {
-        page.data.length === 0 ? (
-          <p>No posts yet. Check back soon!</p>
-        ) : (
-          <ol class="post-list">
-            {page.data.map((post) => {
-              return (
-                <li class="post-card">
-                  <div class="post-date">
-                    <time
-                      datetime={post.data.createdDate
-                        .toISOString()
-                        .slice(0, 10)}
-                    >
-                      {formatDate(post.data.createdDate)}
-                    </time>
-                  </div>
-                  <h3 class="post-title">
-                    <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-                  </h3>
-                  <p class="post-description">{post.data.description}</p>
-                </li>
-              );
-            })}
-          </ol>
-        )
-      }
+      {page.data.length === 0 ? (
+        <p>No posts yet. Check back soon!</p>
+      ) : (
+        <ol class="post-list">
+          {page.data.map((post) => {
+            return (
+              <li class="post-card">
+                <div class="post-date">
+                  <time
+                    datetime={post.data.createdDate.toISOString().slice(0, 10)}
+                  >
+                    {formatDate(post.data.createdDate)}
+                  </time>
+                </div>
+                <h3 class="post-title">
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h3>
+                <p class="post-description">{post.data.description}</p>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
 
     <Pagination

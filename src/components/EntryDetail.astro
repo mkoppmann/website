@@ -53,9 +53,7 @@ function formatHost(value: string): string {
 <section aria-labelledby={headingId} class="entry-panel">
   <p class="entry-kicker">{kicker}</p>
   <h2 id={headingId}>Overview</h2>
-  <p class="entry-summary">
-    {description ?? <slot name="summary" />}
-  </p>
+  <p class="entry-summary">{description ?? <slot name="summary" />}</p>
 
   <dl class="detail-grid">
     <div class="detail-row">
@@ -68,7 +66,9 @@ function formatHost(value: string): string {
     </div>
     <div class="detail-row">
       <dt>Date</dt>
-      <dd><time datetime={date}>{detailDate}</time></dd>
+      <dd>
+        <time datetime={date}>{detailDate}</time>
+      </dd>
     </div>
     <div class="detail-row">
       <dt>Language</dt>
@@ -76,44 +76,44 @@ function formatHost(value: string): string {
     </div>
   </dl>
 
-  {
-    links.length > 0 && (
-      <div class="resources-block">
-        <h3>Resources</h3>
-        <ul role="list" class="resource-list">
-          {links.map((link, index) => (
-            <li>
-              <a class="resource-link" href={link.href}>
-                <span class="resource-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span class="resource-copy">
-                  <span class="resource-label">{link.label}</span>
-                  <span class="resource-host">{formatHost(link.href)}</span>
-                </span>
-                <span class="resource-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+  {links.length > 0 && (
+    <div class="resources-block">
+      <h3>Resources</h3>
+      <ul role="list" class="resource-list">
+        {links.map((link, index) => (
+          <li>
+            <a class="resource-link" href={link.href}>
+              <span class="resource-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="resource-copy">
+                <span class="resource-label">{link.label}</span>
+                <span class="resource-host">{formatHost(link.href)}</span>
+              </span>
+              <span class="resource-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 
-  {
-    images && images.length > 0 && (
-      <div class="photos-block">
-        <h3>Photos</h3>
-        {images.map((image) => <EntryImage image={image} />)}
-      </div>
-    )
-  }
+  {images && images.length > 0 && (
+    <div class="photos-block">
+      <h3>Photos</h3>
+      {images.map((image) => (
+        <EntryImage image={image} />
+      ))}
+    </div>
+  )}
 </section>
 
 <nav class="entry-overview-nav" aria-label="Back to overview">
-  <a href={overviewHref} class="section-nav-link">← {overviewLabel}</a>
+  <a href={overviewHref} class="section-nav-link">
+    ← {overviewLabel}
+  </a>
 </nav>
 
 <style>

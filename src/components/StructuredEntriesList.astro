@@ -30,54 +30,52 @@ function formatDate(value: string): string {
 ---
 
 <ul class="entries-cards" role="list">
-  {
-    items.map((item) => (
-      <li>
-        <article class="entry-card">
-          <div class="entry-main">
-            <p class="entry-kicker">{item.type}</p>
-            <h3 class="entry-title">
-              {item.href ? <a href={item.href}>{item.title}</a> : item.title}
-            </h3>
-            <p class="entry-venue">
-              <em>{item.venue}</em>
-            </p>
+  {items.map((item) => (
+    <li>
+      <article class="entry-card">
+        <div class="entry-main">
+          <p class="entry-kicker">{item.type}</p>
+          <h3 class="entry-title">
+            {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+          </h3>
+          <p class="entry-venue">
+            <em>{item.venue}</em>
+          </p>
+        </div>
+        {item.description && (
+          <p class="entry-description">
+            {descriptionPreview(item.description)}
+          </p>
+        )}
+        <div class="entry-support">
+          <div class="entry-meta">
+            <time class="entry-chip" datetime={item.date}>
+              {formatDate(item.date)}
+            </time>
+            <span class="entry-chip">{item.language}</span>
           </div>
-          {item.description && (
-            <p class="entry-description">
-              {descriptionPreview(item.description)}
-            </p>
+          {item.links.length > 0 && (
+            <ul
+              class="entry-links"
+              role="list"
+              aria-label={`Links for ${item.title}`}
+            >
+              {item.links.map((link) => (
+                <li>
+                  <a class="entry-link" href={link.href}>
+                    <span class="entry-link-label">{link.label}</span>
+                    <span class="entry-link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
-          <div class="entry-support">
-            <div class="entry-meta">
-              <time class="entry-chip" datetime={item.date}>
-                {formatDate(item.date)}
-              </time>
-              <span class="entry-chip">{item.language}</span>
-            </div>
-            {item.links.length > 0 && (
-              <ul
-                class="entry-links"
-                role="list"
-                aria-label={`Links for ${item.title}`}
-              >
-                {item.links.map((link) => (
-                  <li>
-                    <a class="entry-link" href={link.href}>
-                      <span class="entry-link-label">{link.label}</span>
-                      <span class="entry-link-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </article>
-      </li>
-    ))
-  }
+        </div>
+      </article>
+    </li>
+  ))}
 </ul>
 
 <style>

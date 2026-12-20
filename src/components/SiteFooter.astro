@@ -47,19 +47,23 @@ for (const tree of forestTrees) {
       <path
         id="forest-tree"
         fill="var(--color-pixel-tree)"
-        d="M7 0h2v2h2v2h2v2h2v2h1v3H9v5H7v-5H0V8h1V6h2V4h2V2h2z"></path>
+        d="M7 0h2v2h2v2h2v2h2v2h1v3H9v5H7v-5H0V8h1V6h2V4h2V2h2z"
+      ></path>
       <path
         id="forest-tree-medium"
         fill="var(--color-pixel-tree)"
-        d="M11 0h2v3h3v3h3v3h3v3h2v5H13v7h-2v-7H0v-5h2V9h3V6h3V3h3z"></path>
+        d="M11 0h2v3h3v3h3v3h3v3h2v5H13v7h-2v-7H0v-5h2V9h3V6h3V3h3z"
+      ></path>
       <path
         id="forest-face"
         fill="var(--color-intro-bg)"
-        d="M5 8h1v1H5zM10 8h1v1h-1zM7 10h2v1H7z"></path>
+        d="M5 8h1v1H5zM10 8h1v1h-1zM7 10h2v1H7z"
+      ></path>
       <path
         id="forest-face-medium"
         fill="var(--color-intro-bg)"
-        d="M8 13h2v2H8zM15 13h2v2h-2zM11 16h3v1h-3z"></path>
+        d="M8 13h2v2H8zM15 13h2v2h-2zM11 16h3v1h-3z"
+      ></path>
       <path
         id="forest-face-asleep"
         fill="var(--color-intro-bg)"
@@ -76,45 +80,45 @@ for (const tree of forestTrees) {
         height="32"
         patternUnits="userSpaceOnUse"
       >
-        {
-          forestTrees.map((tree) => (
-            <g
-              transform={`translate(${tree.x} ${tree.y})${tree.size === 32 ? " scale(2)" : ""}`}
-            >
-              <use
-                href={tree.size === 24 ? "#forest-tree-medium" : "#forest-tree"}
-              />
-              {tree.face && (
-                <g>
-                  <use
-                    class="theme-face-awake"
-                    href={
-                      tree.size === 24 ? "#forest-face-medium" : "#forest-face"
-                    }
-                  />
-                  <use
-                    class="theme-face-asleep"
-                    href={
-                      tree.size === 24
-                        ? "#forest-face-medium-asleep"
-                        : "#forest-face-asleep"
-                    }
-                  />
-                </g>
-              )}
-            </g>
-          ))
-        }
+        {forestTrees.map((tree) => (
+          <g
+            transform={`translate(${tree.x} ${tree.y})${tree.size === 32 ? " scale(2)" : ""}`}
+          >
+            <use
+              href={tree.size === 24 ? "#forest-tree-medium" : "#forest-tree"}
+            />
+            {tree.face && (
+              <g>
+                <use
+                  class="theme-face-awake"
+                  href={
+                    tree.size === 24 ? "#forest-face-medium" : "#forest-face"
+                  }
+                />
+                <use
+                  class="theme-face-asleep"
+                  href={
+                    tree.size === 24
+                      ? "#forest-face-medium-asleep"
+                      : "#forest-face-asleep"
+                  }
+                />
+              </g>
+            )}
+          </g>
+        ))}
       </pattern>
     </defs>
     <rect width="100%" height="32" fill="url(#forest-pattern)"></rect>
     <rect y="32" width="100%" height="2" fill="currentColor"></rect>
   </svg>
   <p>
-    Written by Michael Koppmann, a human –{" "}
-    <a href="/rss.xml">RSS feed</a>{" | "}
-    <a href="/imprint/#copyright-and-licensing">Licensing</a>{" | "}
-    <a href="/imprint/">Imprint</a>{" | "}
+    Written by Michael Koppmann, a human – <a href="/rss.xml">RSS feed</a>
+    {" | "}
+    <a href="/imprint/#copyright-and-licensing">Licensing</a>
+    {" | "}
+    <a href="/imprint/">Imprint</a>
+    {" | "}
     <a href="/privacy/">Privacy</a>
   </p>
 </footer>

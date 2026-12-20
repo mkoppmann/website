@@ -64,11 +64,9 @@ const webSiteJsonLd = {
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:image" content={ogImage} />
-    {
-      metaImage && metaImageAlt && (
-        <meta property="og:image:alt" content={metaImageAlt} />
-      )
-    }
+    {metaImage && metaImageAlt && (
+      <meta property="og:image:alt" content={metaImageAlt} />
+    )}
 
     <meta
       name="twitter:card"
@@ -77,11 +75,9 @@ const webSiteJsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    {
-      metaImage && metaImageAlt && (
-        <meta name="twitter:image:alt" content={metaImageAlt} />
-      )
-    }
+    {metaImage && metaImageAlt && (
+      <meta name="twitter:image:alt" content={metaImageAlt} />
+    )}
 
     <JsonLd schema={webSiteJsonLd} />
     <slot name="head" />

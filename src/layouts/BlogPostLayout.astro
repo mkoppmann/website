@@ -86,24 +86,20 @@ const blogPostingJsonLd = {
         <time datetime={createdDate.toISOString().slice(0, 10)}>
           Published: {formatDate(createdDate)}
         </time>
-        {
-          lastUpdated && (
-            <time datetime={lastUpdated.toISOString().slice(0, 10)}>
-              Last updated: {formatDate(lastUpdated)}
-            </time>
-          )
-        }
+        {lastUpdated && (
+          <time datetime={lastUpdated.toISOString().slice(0, 10)}>
+            Last updated: {formatDate(lastUpdated)}
+          </time>
+        )}
       </div>
     </div>
 
     <div class="post-layout">
-      {
-        hasToc && (
-          <aside class="post-toc" data-pagefind-ignore>
-            <TableOfContents headings={postHeadings} />
-          </aside>
-        )
-      }
+      {hasToc && (
+        <aside class="post-toc" data-pagefind-ignore>
+          <TableOfContents headings={postHeadings} />
+        </aside>
+      )}
 
       <article class="post-content">
         <slot />
@@ -111,7 +107,9 @@ const blogPostingJsonLd = {
     </div>
 
     <div class="post-back">
-      <a href="/blog/" class="section-nav-link">← Back to overview</a>
+      <a href="/blog/" class="section-nav-link">
+        ← Back to overview
+      </a>
     </div>
   </main>
 </BaseLayout>

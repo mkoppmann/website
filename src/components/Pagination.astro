@@ -9,29 +9,27 @@ interface Props {
 const { prevUrl, nextUrl, currentPage, lastPage } = Astro.props;
 ---
 
-{
-  (prevUrl || nextUrl) && (
-    <nav class="pagination" aria-label="Pagination">
-      {prevUrl ? (
-        <a href={prevUrl} class="section-nav-link" rel="prev">
-          ← Newer
-        </a>
-      ) : (
-        <span class="pagination-placeholder" />
-      )}
-      <span class="pagination-info">
-        Page {currentPage} of {lastPage}
-      </span>
-      {nextUrl ? (
-        <a href={nextUrl} class="section-nav-link" rel="next">
-          Older →
-        </a>
-      ) : (
-        <span class="pagination-placeholder" />
-      )}
-    </nav>
-  )
-}
+{(prevUrl || nextUrl) && (
+  <nav class="pagination" aria-label="Pagination">
+    {prevUrl ? (
+      <a href={prevUrl} class="section-nav-link" rel="prev">
+        ← Newer
+      </a>
+    ) : (
+      <span class="pagination-placeholder" />
+    )}
+    <span class="pagination-info">
+      Page {currentPage} of {lastPage}
+    </span>
+    {nextUrl ? (
+      <a href={nextUrl} class="section-nav-link" rel="next">
+        Older →
+      </a>
+    ) : (
+      <span class="pagination-placeholder" />
+    )}
+  </nav>
+)}
 
 <style>
   .pagination {
