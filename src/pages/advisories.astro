@@ -1,0 +1,267 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+type Credit = CollectionEntry<"advisories">["data"]["credit"];
+
+const title = "Security advisories";
+const description =
+  "Publicly disclosed vulnerabilities that Michael Koppmann found or reported.";
+
+const advisories = (await getCollection("advisories")).sort(
+  (a, b) =>
+    b.data.disclosed.localeCompare(a.data.disclosed) ||
+    a.id.localeCompare(b.id),
+);
+
+const cves = advisories.flatMap((advisory) => advisory.data.cves);
+const duplicateCves = cves.filter((cve, index) => cves.indexOf(cve) !== index);
+
+if (duplicateCves.length > 0) {
+  throw new Error(
+    `CVEs listed in more than one advisory: ${duplicateCves.join(", ")}`,
+  );
+}
+
+// Products appear in the order of their latest disclosure.
+const products = [
+  ...new Set(advisories.map((advisory) => advisory.data.product)),
+].map((product) => ({
+  product,
+  advisories: advisories.filter(
+    (advisory) => advisory.data.product === product,
+  ),
+}));
+
+const productId = (product: string) =>
+  `product-${product.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+const cveHref = (cve: string) => `https://www.cve.org/CVERecord?id=${cve}`;
+
+const formatList = new Intl.ListFormat("en", {
+  style: "long",
+  type: "conjunction",
+});
+
+// Named people first, then me, then anyone not named here.
+const creditedPeople = ({ with: others = [], unnamed }: Credit) =>
+  formatList.format([
+    ...others,
+    "me",
+    ...(unnamed ? [`${unnamed} ${unnamed === 1 ? "other" : "others"}`] : []),
+  ]);
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const collectionPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonicalURL,
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <JsonLd schema={collectionPageJsonLd} />
+  </Fragment>
+
+  <h1 slot="pageHeader">Security advisories</h1>
+  <p class="subtitle" slot="pageHeader">
+    Vulnerabilities I found or reported that have been publicly disclosed.
+  </p>
+
+  <main id="main-content" data-pagefind-body>
+    {products.map(({ product, advisories }) => (
+      <section aria-labelledby={productId(product)}>
+        <h2 id={productId(product)}>{product}</h2>
+        <ul class="advisory-list" role="list">
+          {advisories.map(({ id, data }) => (
+            <li id={id}>
+              <article class="advisory-card">
+                <p class="advisory-kicker">{data.sbaId ?? data.ghsa}</p>
+                <h3 class="advisory-title">{data.title}</h3>
+                <p class="advisory-summary">{data.summary}</p>
+                <dl class="advisory-details">
+                  <div>
+                    <dt>Disclosed</dt>
+                    <dd>
+                      <time datetime={data.disclosed}>{data.disclosed}</time>
+                    </dd>
+                  </div>
+                  {data.cves.length > 0 && (
+                    <div>
+                      <dt>{data.cves.length === 1 ? "CVE" : "CVEs"}</dt>
+                      <dd>
+                        <ul class="advisory-ids" role="list">
+                          {data.cves.map((cve) => (
+                            <li>
+                              <a href={cveHref(cve)}>{cve}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  )}
+                  {data.ghsa && data.vendorAdvisory && (
+                    <div>
+                      <dt>Vendor</dt>
+                      <dd>
+                        <a href={data.vendorAdvisory}>{data.ghsa}</a>
+                      </dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>
+                      {data.credit.role === "Finder"
+                        ? "Found by"
+                        : "Reported by"}
+                    </dt>
+                    <dd>{creditedPeople(data.credit)}</dd>
+                  </div>
+                </dl>
+                <p class="advisory-source">
+                  <a
+                    class="advisory-source-link"
+                    href={data.advisory.href}
+                    aria-label={`Advisory by ${data.advisory.publisher}: ${data.sbaId ?? data.ghsa}`}
+                  >
+                    <span>Advisory by {data.advisory.publisher}</span>
+                    <span class="advisory-source-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .advisory-list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .advisory-list > li {
+    margin: 0;
+    scroll-margin-block-start: var(--space-lg);
+  }
+
+  .advisory-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-page-bg);
+    padding: var(--space-sm);
+  }
+
+  .advisory-list > li:target .advisory-card {
+    border-color: var(--color-link);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Identifiers keep their case: GHSA IDs are lowercase after the prefix. */
+  .advisory-kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .advisory-title {
+    margin: var(--space-2xs) 0 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.28;
+  }
+
+  .advisory-summary {
+    margin: var(--space-xs) 0 0;
+    max-inline-size: 65ch;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .advisory-details {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-2xs) var(--space-sm);
+    margin: var(--space-xs) 0 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .advisory-details > div {
+    display: contents;
+  }
+
+  .advisory-details dt {
+    color: var(--color-caption);
+    font-weight: 600;
+  }
+
+  .advisory-details dd {
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .advisory-ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .advisory-ids li {
+    margin: 0;
+  }
+
+  .advisory-details a,
+  .advisory-kicker {
+    overflow-wrap: anywhere;
+  }
+
+  .advisory-source {
+    margin: var(--space-xs) 0 0;
+  }
+
+  .advisory-source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.15rem var(--space-xs);
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background-color: var(--color-surface);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .advisory-source-link:hover {
+    border-color: var(--color-link);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .advisory-source-link:visited:hover {
+    border-color: var(--color-link-visited);
+  }
+
+  .advisory-source-arrow {
+    font-size: 0.85rem;
+  }
+</style>
